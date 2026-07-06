@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akky's Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Entry screen: pick your plate name -->
+  <div id="entryScreen" class="entry-screen">
+    <div class="entry-card">
+      <div class="checker-strip"></div>
+      <h1 class="entry-title">AKKY'S CHAT</h1>
+      <p class="entry-sub">Free-for-all chat. No sign up. No history saved. Just plates and talk.</p>
+
+      <label class="plate-label" for="nicknameInput">YOUR PLATE</label>
+      <div class="plate-input-wrap">
+        <input id="nicknameInput" class="plate-input" maxlength="14" placeholder="SPEEDY-01" autocomplete="off">
+      </div>
+      <p class="entry-hint" id="entryHint"></p>
+
+      <button id="enterBtn" class="light-btn">
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+        <span class="light-label">ENTER AKKY'S CHAT</span>
+      </button>
+      <div class="checker-strip"></div>
+    </div>
+  </div>
+
+  <!-- Main chat garage -->
+  <div id="garage" class="garage hidden">
+    <header class="dash">
+      <div class="dash-left">
+        <span class="dash-flag">🏁</span>
+        <div>
+          <h1 class="dash-title">AKKY'S CHAT</h1>
+          <p class="dash-sub"><span id="onlineCount">1</span> driver on track</p>
+        </div>
+      </div>
+      <div class="dash-right">
+        <div class="my-plate" id="myPlateDisplay"></div>
+        <button id="changeNameBtn" class="dash-btn" title="Change your plate">↻ RENAME</button>
+        <button id="clearChatBtn" class="dash-btn dash-btn-danger" title="Owner only">🧹 CLEAR</button>
+      </div>
+    </header>
+
+    <div id="toastHost" class="toast-host"></div>
+
+    <div class="track" id="messages"></div>
+
+    <form id="composer" class="composer">
+      <input id="messageInput" class="msg-input" placeholder="Say something on the radio…" autocomplete="off" maxlength="500">
+      <button type="submit" class="send-btn">
+        <span>SEND</span>
+        <span class="send-arrow">➤</span>
+      </button>
+    </form>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
